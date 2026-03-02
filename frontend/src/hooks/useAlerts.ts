@@ -16,7 +16,10 @@ import {
   UseMutationResult,
 } from '@tanstack/react-query'
 
-const BASE = '/api/v1/alerts'
+// In production set VITE_ALERTS_BASE_URL to your alerts-service URL
+// e.g. https://alerts.yourdomain.com/api/v1/alerts
+// In dev, omit it — Vite proxy routes /api/v1/alerts → localhost:8001
+const BASE = (import.meta.env.VITE_ALERTS_BASE_URL as string | undefined) ?? '/api/v1/alerts'
 
 // ---------------------------------------------------------------------------
 // Types

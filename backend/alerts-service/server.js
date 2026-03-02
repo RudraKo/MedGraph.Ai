@@ -21,12 +21,13 @@ const app = express();
 const PORT = parseInt(process.env.ALERTS_PORT || '8001', 10);
 
 // ── Middleware ────────────────────────────────────────────────────────────────
+// Read allowed origins from env (comma-separated) — falls back to localhost for dev
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(',').map(o => o.trim())
+  : ['http://localhost:5173', 'http://localhost:3000', 'http://127.0.0.1:5173'];
+
 app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'http://localhost:3000',
-    'http://127.0.0.1:5173',
-  ],
+  origin: allowedOrigins,
   credentials: true,
 }));
 
