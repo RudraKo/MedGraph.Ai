@@ -1,0 +1,19 @@
+{
+  "training_date": "2026-03-02T12:45:30.235486",
+  "data_source": "MongoDB Atlas",
+  "database": "medgraph_ai",
+  "collections": [
+    "drugs",
+    "compositions",
+    "interactions"
+  ],
+  "document_counts": {
+    "drugs": 11501,
+    "compositions": 3358,
+    "interactions": 222696
+  },
+  "total_unique_drugs": 28226,
+  "char_ngrams": 5000,
+  "word_ngrams": 3000,
+  "architecture_flow": "CSV \u2192 seed_atlas.py \u2192 MongoDB Atlas \u2192 train_drug_recognition_mongodb.py \u2192 Models"
+}

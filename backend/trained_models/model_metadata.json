@@ -1,0 +1,23 @@
+{
+  "training_date": "2026-03-02T12:38:49.627025",
+  "data_source": "MongoDB Atlas",
+  "database": "medgraph_ai",
+  "collection": "interactions",
+  "model_type": "Gradient Boosting",
+  "total_samples": 222646,
+  "train_samples": 178116,
+  "test_samples": 44530,
+  "accuracy": 0.9995059510442399,
+  "f1_score": 0.9995032607015522,
+  "classes": [
+    "MILD",
+    "MODERATE",
+    "SEVERE"
+  ],
+  "tfidf_features": 500,
+  "severity_distribution": {
+    "MODERATE": 204523,
+    "MILD": 15830,
+    "SEVERE": 2293
+  }
+}

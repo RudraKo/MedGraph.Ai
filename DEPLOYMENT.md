@@ -1,73 +1,118 @@
-# Deployment & Evaluation Guide for MedGraph AI (Auth Backend)
+# Deployment Guide - MedGraph.AI
 
-Welcome to the MedGraph AI authentication backend! This guide will help judges, evaluators, and developers quickly spin up the authentication server locally.
+Four services must run together.
 
-We use **Google OAuth 2.0** for seamless sign-in, and this backend is built purely in **TypeScript** using **Express**.
-
----
-
-## 🚀 1. Prerequisites
-
-Before starting, ensure you have the following installed on your machine:
-- **Node.js** (v18 or higher recommended)
-- **npm** (comes with Node.js)
+| Service | Stack | Port | Purpose |
+|---|---|---|---|
+| Auth server | Node.js / TypeScript | 3000 | Google OAuth, JWT issuance |
+| Python API | FastAPI | 8000 | ML inference, OCR, interactions |
+| Alerts service | Node.js / Express | 8001 | Alert & notification microservice |
+| Frontend | Vite / React | 5173 | UI |
 
 ---
 
-## ⚙️ 2. Environment Setup
+## 1. Prerequisites
 
-For security reasons, we do not commit our live Google API keys (the `.env` file) to the repository. 
-You must create a `.env` file using the provided template.
-
-1. In the root of the project, locate the file named `.env.example`.
-2. Duplicate or rename `.env.example` to exactly **`.env`**.
-3. Open `.env` and fill in the missing variable values provided by our team:
-   ```env
-   GOOGLE_CLIENT_ID="[Paste the 566859303240... string here]"
-   GOOGLE_CLIENT_SECRET="[Paste the GOCSPX... string here]"
-   GOOGLE_REDIRECT_URI="http://localhost:3000/oauth2callback"
-   PORT=3000
-   ```
-*(Note for evaluators: Please request the active Google Client ID and Secret from the team if they were not provided in your submission packet.)*
+- Node.js >= 18, Python >= 3.10, npm / pip
 
 ---
 
-## 📦 3. Installation
-
-Once your `.env` is configured, install the required dependencies:
+## 2. Environment Setup
 
 ```bash
-npm install
+cp .env.example .env
 ```
-This will install Express, TypeScript execution tools, and necessary session/cookie managers.
+
+Required variables in `.env`:
+
+```env
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-client-secret
+GOOGLE_REDIRECT_URI=http://localhost:3000/oauth2callback
+PORT=3000
+
+# Must be IDENTICAL across auth server, Python API, and alerts service
+JWT_SECRET=replace-with-a-strong-random-secret
+
+MONGO_URI=mongodb+srv://...
+DATABASE_URL=sqlite:///./medgraph.db
+ALERTS_PORT=8001
+
+# Email — optional, alerts appear in-app without SMTP
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+```
 
 ---
 
-## 🏃 4. Running the Server
+## 3. Install Dependencies
 
-Start the local backend server with:
+```bash
+npm install                               # root auth server
+cd backend && pip install -r requirements.txt && cd ..
+cd backend/alerts-service && npm install && cd ../..
+cd frontend && npm install && cd ..
+```
 
+---
+
+## 4. Start All Services
+
+**Terminal 1 - Auth server (port 3000)**
 ```bash
 npx tsx server.ts
 ```
 
-If successful, your console will output:
-> `Server is running at http://localhost:3000`
+**Terminal 2 - Python API (port 8000)**
+```bash
+cd backend
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+**Terminal 3 - Alerts service (port 8001)**
+```bash
+cd backend/alerts-service
+npm start        # or: npm run dev
+```
+
+**Terminal 4 - Frontend (port 5173)**
+```bash
+cd frontend
+npm run dev
+```
+
+Open: **http://localhost:5173**
 
 ---
 
-## 🧪 5. Testing the Auth Flow
+## 5. ML Models
 
-1. Open a browser and navigate to **[http://localhost:3000](http://localhost:3000)**.
-2. You will see the public homepage indicating you are not logged in.
-3. Click **"Login with Google"**.
-4. Authenticate using your Google account.
-5. You will naturally be redirected to `http://localhost:3000/oauth2callback`, where the backend silently exchanges the tokens, verifies CSRF state security, sets an HTTP-only secure cookie, and directs you to `/dashboard`.
-6. On the **Dashboard**, you will see your Google Profile Information alongside a button to test the **Protected API Endpoint** (`/api/secure-health-data`).
+`.pkl` files are excluded from git (too large for GitHub). Retrain after cloning:
+
+```bash
+cd backend
+python train_from_mongodb.py
+python train_drug_recognition_mongodb.py
+```
+
+Requires `MONGO_URI` in `.env`.
 
 ---
 
-## 🛠️ Architecture Notes for Judges
-- **No Database Needed**: For hackathon velocity, sessions are tracked via a fast in-memory `Map` linked to securely generated `UUID` cookies via `session_manager.ts`.
-- **Strict Typing**: The entire OAuth lifecycle (`config`, `token validation`, `error handling`, `routing`) is built in strict TypeScript.
-- **Graceful Failure**: See `error_handler.ts`—auth failures cleanly log and wipe sessions to prevent app-breaking redirect loops.
+## 6. Health Checks
+
+```
+GET http://localhost:8000/health
+GET http://localhost:8000/health/ready
+GET http://localhost:8001/health
+```
+
+---
+
+## 7. Production Notes
+
+- **JWT_SECRET**: the default fallback (`medgraph-dev-secret-change-in-production`) must never be used outside local dev.
+- **Database**: swap SQLite for PostgreSQL `DATABASE_URL` in production.
+- **ML Models**: store `.pkl` files in S3/GCS and load from URL on startup.

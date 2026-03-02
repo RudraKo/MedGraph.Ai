@@ -1,21 +1,39 @@
+# Core FastAPI and server
 fastapi
 uvicorn
 python-multipart
 
+# Database - PostgreSQL & MongoDB
 SQLAlchemy
 psycopg2-binary
+motor
+pymongo
+certifi
 
+# Background tasks and caching
 redis
 celery
 
+# Computer Vision and OCR
 opencv-python-headless
 pytesseract
 Pillow
-rapidfuzz
-motor
-pymongo
+
+# Authentication and Security
 bcrypt
 PyJWT
+python-jose[cryptography]
 passlib
 pydantic[email]
 email-validator
+
+# String matching and fuzzy search
+rapidfuzz
+fuzzywuzzy
+python-Levenshtein
+
+# Configuration
+python-dotenv
+
+# Logging and monitoring
+structlog

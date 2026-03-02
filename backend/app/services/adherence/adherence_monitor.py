@@ -1,7 +1,8 @@
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 from datetime import datetime, timezone
 from app.domain.models.adherence import AdherenceStatusStr
 from app.repositories.adherence_repo import AdherenceRepository
+from app.services.notifications.notification_service import notification_service
 
 class AdherenceMonitorService:
     """
@@ -22,7 +23,8 @@ class AdherenceMonitorService:
         patient_id: str, 
         medication_name: str, 
         scheduled_time: datetime,
-        status: AdherenceStatusStr
+        status: AdherenceStatusStr,
+        guardian_email: Optional[str] = None,
     ) -> Dict[str, Any]:
         """
         Logs a patient's medication status and enforces the Guardian escalations pipeline.
@@ -65,7 +67,12 @@ class AdherenceMonitorService:
                     
                     response_envelope["guardian_alert_triggered"] = True
                     response_envelope["notes"] = f"CRITICAL: {current_misses} consecutive misses reached. First-time alert triggered for guardian."
-                    # TODO (External Integration Target): In a real app we would fire an SMS job via Twilio async here.
+                    # Fire guardian notification (email if address provided, always logs)
+                    notification_service.send_consecutive_miss_alert(
+                        patient_id=patient_id,
+                        miss_count=current_misses,
+                        recipient_email=guardian_email,
+                    )
                 else:
                     response_envelope["notes"] = f"WARNING: {current_misses} consecutive misses reached. Guardian already has an active, unacknowledged alert. Skipping redundant notification."
             else:

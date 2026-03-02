@@ -71,6 +71,7 @@ app.include_router(ocr.router, prefix="/api/v1")
 app.include_router(interactions.router, prefix="/api/v1")
 app.include_router(scheduling.router, prefix="/api/v1")
 app.include_router(jobs.router, prefix="/api/v1")
+# NOTE: alerts router moved to Node.js alerts-service (backend/alerts-service)
 
 
 

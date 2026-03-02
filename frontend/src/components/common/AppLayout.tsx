@@ -6,6 +6,7 @@ import { Upload, BarChart3, Users, Layers, LogOut, Activity, Shield } from 'luci
 import { useAuthSession } from '../../hooks/useAuthSession'
 import { useSystemHealth } from '../../hooks/useSystemHealth'
 import { RoleSwitcher } from './RoleSwitcher'
+import { NotificationBell } from './NotificationBell'
 
 const links = [
   { to: '/', label: 'Prescription Upload', icon: Upload },
@@ -126,6 +127,7 @@ export const AppLayout = () => {
           </div>
           <div className="flex items-center gap-4">
             <RoleSwitcher />
+            <NotificationBell patientId={session.user_id || session.role || 'default'} />
             <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
               <div className="text-right">
                 <p className="text-sm font-bold text-slate-800 leading-none">{session.displayName}</p>

@@ -1,7 +1,7 @@
 {
-  "name": "medgraph-ai-punar",
+  "name": "medgraph-ai",
   "version": "1.0.0",
-  "description": "**A Graph-Based Pharmaceutical Safety Platform leveraging OCR and Real-Time OpenFDA Integration**",
+  "description": "A Graph-Based Pharmaceutical Safety Platform leveraging OCR and Real-Time OpenFDA Integration",
   "main": "index.js",
   "directories": {
     "doc": "docs"
@@ -11,15 +11,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RudraKo/MedGraph-AI-punar.git"
+    "url": "git+https://github.com/suvendukungfu/MedGraph-AI.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["healthcare", "drug-interactions", "ocr", "graph-database", "medical-ai"],
+  "author": "MedGraph-AI Team",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/RudraKo/MedGraph-AI-punar/issues"
+    "url": "https://github.com/suvendukungfu/MedGraph-AI/issues"
   },
-  "homepage": "https://github.com/RudraKo/MedGraph-AI-punar#readme",
+  "homepage": "https://github.com/suvendukungfu/MedGraph-AI#readme",
   "dependencies": {
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",

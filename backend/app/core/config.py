@@ -46,6 +46,12 @@ class Settings:
     ocr_language: str
     ocr_required_for_readiness: bool
 
+    # SMTP / Email notifications (optional — logs only when not configured)
+    smtp_host: str
+    smtp_port: int
+    smtp_user: str
+    smtp_pass: str
+
     allowed_origins: tuple[str, ...]
 
 
@@ -80,5 +86,9 @@ def get_settings() -> Settings:
         tesseract_cmd=os.getenv("TESSERACT_CMD", "").strip(),
         ocr_language=os.getenv("OCR_LANGUAGE", "eng").strip() or "eng",
         ocr_required_for_readiness=_to_bool(os.getenv("OCR_REQUIRED_FOR_READINESS"), False),
+        smtp_host=os.getenv("SMTP_HOST", "").strip(),
+        smtp_port=_to_int(os.getenv("SMTP_PORT"), 587),
+        smtp_user=os.getenv("SMTP_USER", "").strip(),
+        smtp_pass=os.getenv("SMTP_PASS", "").strip(),
         allowed_origins=allowed_origins if allowed_origins else ("*",),
     )

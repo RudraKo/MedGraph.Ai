@@ -1,7 +1,61 @@
-node_modules
-.env
-__pycache__/
-*.db
-.venv/
+# Dependencies
 node_modules/
+.venv/
+.venv-ci/
+
+# Environment variables
 .env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database
+*.db
+
+# Build outputs
+frontend/dist/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Pytest
+.pytest_cache/
+
+# Data folder (large raw CSV files)
+Data/
+
+# ML model binaries — too large for git (retrain via notebook/scripts)
+# Keep: *.py training scripts, *.json metadata
+backend/trained_models/*.pkl
+backend/trained_models/drug_names_database.csv
+backend/trained_models/drug_names_database_mongodb.csv
+
+# Log files
+*.log
+backend/*.log
+
+# Temporary audit / verification scripts at repo root
+ARCHITECTURE_COMPLIANCE.md
+ARCHITECTURE_CONFIRMATION.md
+FINAL_SCHEMA_ANSWER.md
+MERGE_SUMMARY.md
+SCHEMA_FIX_GUIDE.md
+SCHEMA_FIX_SUMMARY.md
+SCHEMA_VALIDATION_REPORT.md
+verify_fix.py
+verify_schema.py
+
+# Training reports (generated artifacts)
+backend/ML_TRAINING_MONGODB_REPORT.md
+backend/ML_TRAINING_REPORT.md
